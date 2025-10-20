@@ -478,11 +478,14 @@ arma::mat FitGraph2DataGivenPartition_Age(
     NodeClusterCenters.each_col() %= NodeClusterRelativeSize;
     LMat.diag(0) += NodeClusterRelativeSize;
     
-    // --- Age penalty integration ---
-    // Add eta * n_j to diagonal (matching your R proximal update denominator: 1 + eta * n_j)
+    // -*- Age penalty integration -*-
+    // Add eta * n_j to diagonal (to match R proximal update denominator
+    // from previous function: 1 + eta * n_j,
+    // to account for differences in cluster size)
     LMat.diag(0) += eta * (n_j / TotalWeight);
     
-    // Add eta * n_j * target to RHS (matching your R numerator term)
+    // Add eta * n_j * target to RHS (to match R numerator term from previous
+    // function)
     for(unsigned int j = 0; j < NumberOfNodes; j++) {
         NodeClusterCenters.row(j) += eta * (n_j(j) / TotalWeight) * NAT.row(j);
     }
